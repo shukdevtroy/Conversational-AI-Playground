@@ -149,7 +149,8 @@ def create_interface():
                         label="Conversation",
                         height=400,
                         show_label=True,
-                        avatar_images=("👤", "🤖")
+                        avatar_images=("👤", "🤖"),
+                        show_copy_button=True
                     )
                     
                     with gr.Row():
@@ -157,7 +158,7 @@ def create_interface():
                             placeholder="Type your message here...",
                             scale=4,
                             show_label=False,
-                            show_copy_button=True
+                            
                         )
                         send_btn = gr.Button("Send", variant="primary", scale=1)
                     
