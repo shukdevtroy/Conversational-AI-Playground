@@ -1,5 +1,5 @@
 import gradio as gr
-import openai
+from openai import OpenAI
 import json
 import os
 import time
