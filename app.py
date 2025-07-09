@@ -120,7 +120,7 @@ AVAILABLE_MODELS = [
 ]
 
 def create_interface():
-    with gr.Blocks(title="LLM-Based Chatbot", theme=gr.themes.Soft()) as demo:
+    with gr.Blocks(title="LLM-Based Chatbot", theme=gr.themes.Ocean()) as demo:
         gr.Markdown("""
         # 🤖 LLM-Based Conversational AI Chatbot
         This chatbot leverages powerful Language Models to provide intelligent conversations.
