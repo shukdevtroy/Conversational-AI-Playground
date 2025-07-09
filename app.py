@@ -135,8 +135,7 @@ def create_interface():
                         label="Conversation",
                         height=400,
                         show_label=True,
-                        avatar_images=("https://huggingface.co/spaces/gradio/theme-assets/resolve/main/user.png", 
-                                     "https://huggingface.co/spaces/gradio/theme-assets/resolve/main/assistant.png"),
+                        avatar_images=("user.png", "assistant.png"),
                         show_copy_button=True,
                         bubble_full_width=False,
                     )
