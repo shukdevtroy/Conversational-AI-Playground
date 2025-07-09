@@ -150,7 +150,6 @@ def create_interface():
                     
                     with gr.Row():
                         clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary")
-                        export_btn = gr.Button("📥 Export Chat", variant="secondary")
                         regenerate_btn = gr.Button("🔄 Regenerate", variant="secondary")
                 
                 with gr.Column(scale=1):
@@ -252,7 +251,6 @@ def create_interface():
             ### 4. **Chat Features**
             - Type messages and get intelligent responses
             - Clear conversation history anytime
-            - Export chat history as JSON (downloads automatically)
             - Regenerate the last response
             - Copy responses using the copy button
             
@@ -261,7 +259,6 @@ def create_interface():
             - **Multi-model support**: GPT-3.5, GPT-4, and variants
             - **Conversation memory**: Maintains context throughout the session
             - **Custom data integration**: Enhance responses with your own data
-            - **Export functionality**: Save conversations as JSON downloads
             - **Real-time validation**: API key and settings verification
             - **Visual indicators**: User and AI avatars
             
@@ -312,10 +309,6 @@ def create_interface():
         
         def handle_clear():
             return chatbot.clear_conversation()
-        
-        def handle_export(history):
-            status, filepath = chatbot.export_conversation(history or [])
-            return status, gr.File(filepath, visible=False, label=None) if filepath else None
         
         def handle_regenerate(history):
             if not history:
@@ -376,12 +369,6 @@ def create_interface():
         clear_btn.click(
             handle_clear,
             outputs=[user_input, chatbot_interface]
-        )
-        
-        export_btn.click(
-            handle_export,
-            inputs=[chatbot_interface],
-            outputs=[settings_status, gr.File(visible=False)]
         )
         
         regenerate_btn.click(
